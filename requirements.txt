@@ -2,4 +2,4 @@ rich
 colorama
 termcolor
 questionary
-#chdb>=2.0.2
+python-dotenv

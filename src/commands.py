@@ -2,7 +2,7 @@ import argparse
 import questionary
 from pathlib import Path
 from typing import List, Optional, Tuple
-from src.dbsetup import UserSetup, SqliteSetup
+from src.dbsetup import SqliteSetup
 
 
 class TaskManager:
@@ -210,6 +210,30 @@ class NoteTaker:
             print("✅ All notes cleared — your list is now empty!")
 
 
+    def show_main_menu(self):
+        """Display the main interactive menu."""
+        while True:
+            choice = questionary.rawselect(
+                "What would you like to do?",
+                choices=[
+                    "Create a note",
+                    "List notes",
+                    "Delete a note",
+                    "Exit"
+                ]
+            ).ask()
+
+            if choice == "Create a note":
+                self.create_note()
+            elif choice == "List notes":
+                self.list_notes()
+            elif choice == "Delete a note":
+                self.delete_note()
+            elif choice == "Exit":
+                print("👋 Goodbye!")
+                break
+
+
 ###################################################################################################
 class CommandLineInterface:
     """Handles argument parsing and user creation."""
@@ -221,12 +245,18 @@ class CommandLineInterface:
         self.parser.add_argument('--username', type=str, required=True, help='Username of the user')
         self.parser.add_argument('--description', type=str, required=True, help='Description of the user')
         self.parser.add_argument('--userid', type=int, required=True, help='User ID')
+        self.parser.add_argument('--role', choices=['Tasks_Manager', 'Note_Taker', 'Both'], default='Both', help='User role')
 
     def parse_arguments(self):
         return self.parser.parse_args()
 
-    def run(self):
+    def run(self, db_path: str = None):
+        import os
+        import pathlib
+        project_root = str(pathlib.Path(__file__).resolve().parents[1])
+        if db_path is None:
+            db_path = os.path.join(project_root, "data", "user_database.db")
         args = self.parse_arguments()
-        db_setup = SqliteSetup(db_path="data/user_database.db")
-        db_setup.user_creation(args.username, args.description, args.userid, "Both")  # Default role for CLI creation
+        db_setup = SqliteSetup(db_path=db_path)
+        db_setup.user_creation(args.username, args.description, args.userid, args.role)
         print(f"User Created: {args.username}")

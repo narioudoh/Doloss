@@ -1,5 +1,4 @@
 import sqlite3
-from dataclasses import dataclass
 from typing import Optional, Any, Union
 import logging
  
@@ -7,12 +6,6 @@ logging.basicConfig(level=logging.INFO)
 logger= logging.getLogger(__name__)
 
 
-@dataclass
-class UserSetup:
-    username: str
-    description: str
-    user_id: str
-    
 class SqliteSetup:
     """Setup Sqlite infrastructure for user management"""
 
@@ -94,13 +87,12 @@ class SqliteSetup:
         self.connection.commit()
 
         # Migrate existing data if role column doesn't exist
-        try:
+        self.cursor.execute("PRAGMA table_info(user_info)")
+        existing_columns = [row[1] for row in self.cursor.fetchall()]
+        if 'role' not in existing_columns:
             self.cursor.execute("ALTER TABLE user_info ADD COLUMN role TEXT DEFAULT 'Both'")
             self.connection.commit()
             logger.info("Added role column to existing table.")
-        except sqlite3.OperationalError:
-            # Column already exists
-            pass
 
     # Task CRUD methods
     def create_task(self, user_id: str, task_name: str, priority: str):

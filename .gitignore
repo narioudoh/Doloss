@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.dist/
+.build/
+
+# Virtual Environment
+venv/
+env/
+.clia/
+
+# Data & Database
+data/
+*.db
+
+# Environment Variables
+.env
+Screenshot From 2026-12-12 10-06-06.png

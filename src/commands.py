@@ -1,7 +1,7 @@
 import argparse
 import questionary
 from pathlib import Path
-from typing import List, Optional, Tuple
+from typing import Any, List, Optional, Tuple
 from src.dbsetup import SqliteSetup
 
 
@@ -250,7 +250,7 @@ class CommandLineInterface:
     def parse_arguments(self):
         return self.parser.parse_args()
 
-    def run(self, db_path: str = None):
+    def run(self, db_path: str):
         import os
         import pathlib
         project_root = str(pathlib.Path(__file__).resolve().parents[1])

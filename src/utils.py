@@ -1,23 +1,19 @@
-from typing import List, Any
+from typing import List
 import questionary
 import random
-from dataclasses import dataclass
-from src.dbsetup import  UserSetup, SqliteSetup
+import os
+import pathlib
+from src.dbsetup import SqliteSetup
 from src.commands import TaskManager, NoteTaker
 
 
-@dataclass
-class PURPOSE:
-    user: str
-    role: List[str]
-    description: str
-    user_id: Any
-
 role= ["Tasks_Manager", "Note_Taker", "Both"]
+
 
 class UserInitializer:
     def __init__(self):
         self.roles = ["Tasks_Manager", "Note_Taker", "Both"]
+        self.project_root = str(pathlib.Path(__file__).resolve().parents[1])
 
     def generate_userid(self,size=7) -> str:
         """Generate a random 7-digit unique user ID."""
@@ -30,7 +26,7 @@ class UserInitializer:
         username = questionary.text("Enter your username:").ask()
 
         # Check if user already exists
-        db_setup = SqliteSetup(db_path="data/user_database.db")
+        db_setup = SqliteSetup(db_path=os.path.join(self.project_root, "data", "user_database.db"))
         existing_user = db_setup.get_user(username)
 
         if existing_user:
@@ -54,7 +50,7 @@ class UserInitializer:
         if role == "Tasks_Manager":
             TaskManager(user_id, db_setup).show_main_menu()
         elif role == "Note_Taker":
-            NoteTaker(user_id, db_setup).create_note()
+            NoteTaker(user_id, db_setup).show_main_menu()
         elif role == "Both":
             print("🧩 You have access to both roles.")
             while True:
@@ -66,15 +62,7 @@ class UserInitializer:
                 if section == "Task Manager":
                     TaskManager(user_id, db_setup).show_main_menu()
                 elif section == "Note Taker":
-                    NoteTaker(user_id, db_setup).create_note()
+                    NoteTaker(user_id, db_setup).show_main_menu()
                 elif section == "Exit":
                     print("👋 Goodbye!")
                     break
-
-
-# ──────────────────────────────────────────────────────────────
-#  ENTRY POINT
-# ──────────────────────────────────────────────────────────────
-if __name__ == "__main__":
-    print("🔹 Welcome to the Productivity Assistant 🔹")
-    UserInitializer().initialization()

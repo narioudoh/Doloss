@@ -2,11 +2,7 @@
 
 DOLOSS: A command-line productivity tool built in Python that helps users manage tasks and take notes. It features user authentication, role-based access (Task Manager, Note Taker, or Both), and an interactive interface powered by Rich and Questionary.
 
-<<<<<<< HEAD
-![DOLOSS productivity assistant interface](assets/doloss-app.svg)
-=======
 ![DOLOSS app screenshot](assets/screenshot.png)
->>>>>>> 1f8cd29 (features update)
 
 ## Features
 
